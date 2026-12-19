@@ -18,4 +18,4 @@ what to send and handles your conversation under its own policy.
 
 **Retention.** None on our side. Cloudflare may keep short-lived operational logs under its policy.
 
-**Contact.** Open an issue at https://github.com/h3-albakar/free-mcp-demo/issues.
+**Contact.** Open an issue at https://github.com/h3-albakar/ml-reading-map/issues.

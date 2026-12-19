@@ -5,10 +5,10 @@
   "description": "Search a free, public map of machine learning reading: whole articles grouped into topics, basics first.",
   "author": {
     "name": "Hamza Albakkar",
-    "url": "https://github.com/h3-albakar/free-mcp-demo"
+    "url": "https://github.com/h3-albakar/ml-reading-map"
   },
   "homepage": "https://h3-albakar.github.io/reading-map/",
-  "repository": "https://github.com/h3-albakar/free-mcp-demo",
+  "repository": "https://github.com/h3-albakar/ml-reading-map",
   "license": "MIT",
   "keywords": [
     "machine learning",
@@ -31,8 +31,8 @@
           "Read an article's details"
         ],
         "websiteURL": "https://h3-albakar.github.io/reading-map/",
-        "supportURL": "https://github.com/h3-albakar/free-mcp-demo/issues",
-        "privacyPolicyURL": "https://github.com/h3-albakar/free-mcp-demo/blob/main/PRIVACY.md",
+        "supportURL": "https://github.com/h3-albakar/ml-reading-map/issues",
+        "privacyPolicyURL": "https://github.com/h3-albakar/ml-reading-map/blob/main/PRIVACY.md",
         "defaultPrompt": [
           "What should I read to understand transformers?",
           "What topics does the ML reading map cover?",
