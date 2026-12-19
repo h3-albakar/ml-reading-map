@@ -31,7 +31,7 @@ npx wrangler dev          # MCP endpoint: http://localhost:8787/mcp
 
 ```sh
 npx wrangler login        # opens the browser; a free Cloudflare account is enough
-npx wrangler deploy       # prints https://free-mcp-demo.<your-subdomain>.workers.dev
+npx wrangler deploy       # prints https://ml-reading-map.<your-subdomain>.workers.dev
 ```
 
 Your MCP URL is that address plus `/mcp`.

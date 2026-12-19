@@ -1,6 +1,6 @@
 # Privacy policy: ML Reading Map connector
 
-Last updated: 19 December 2026. Covers the MCP server at `free-mcp-demo.h3-albakar.workers.dev`.
+Last updated: 19 December 2026. Covers the MCP server at `ml-reading-map.h3-albakar.workers.dev`.
 
 **What it does.** It answers searches over a public list of machine learning articles
 (https://h3-albakar.github.io/reading-map/map.json). Every tool is read-only.

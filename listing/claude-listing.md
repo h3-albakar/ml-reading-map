@@ -4,7 +4,7 @@ Submit at claude.ai/directory/manage → Submit new → MCP connector. Any paid 
 
 | Portal step | What to enter |
 |---|---|
-| 1 Connection | `https://free-mcp-demo.h3-albakar.workers.dev/mcp` · sign-in: none |
+| 1 Connection | `https://ml-reading-map.h3-albakar.workers.dev/mcp` · sign-in: none |
 | 2 Tools | Synced from the server: List reading roads, Search reads, Get one read (all read-only) |
 | 3 Name | ML Reading Map |
 | 3 One-liner (≤200) | Find the right machine learning article to read next, from a free public map of whole articles ordered basics first. |

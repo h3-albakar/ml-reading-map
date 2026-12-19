@@ -3,7 +3,7 @@
   "mcpServers": {
     "reading-map": {
       "type": "streamable-http",
-      "url": "https://free-mcp-demo.h3-albakar.workers.dev/mcp",
+      "url": "https://ml-reading-map.h3-albakar.workers.dev/mcp",
       "extensions": { "com.openai": { "auth": { "type": "none" } } }
     }
   }
