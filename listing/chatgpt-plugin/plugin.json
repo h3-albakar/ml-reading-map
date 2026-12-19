@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ml-reading-map",
+  "version": "1.0.0",
+  "description": "Search a free, public map of machine learning reading: whole articles grouped into topics, basics first.",
+  "author": {
+    "name": "Hamza Albakkar",
+    "url": "https://github.com/h3-albakar/free-mcp-demo"
+  },
+  "homepage": "https://h3-albakar.github.io/reading-map/",
+  "repository": "https://github.com/h3-albakar/free-mcp-demo",
+  "license": "MIT",
+  "keywords": [
+    "machine learning",
+    "reading list",
+    "learning",
+    "articles",
+    "AI"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ML Reading Map",
+        "shortDescription": "Find the right ML article to read next",
+        "longDescription": "ML Reading Map is a free, public map of machine learning articles, grouped into topics and ordered basics first. Ask for a topic and get whole articles worth reading, each with its author, link and why it is on the map. It is read-only, needs no account, and stores nothing about you.",
+        "developerName": "Hamza Albakkar",
+        "category": "Education",
+        "capabilities": [
+          "List topics",
+          "Search articles",
+          "Read an article's details"
+        ],
+        "websiteURL": "https://h3-albakar.github.io/reading-map/",
+        "supportURL": "https://github.com/h3-albakar/free-mcp-demo/issues",
+        "privacyPolicyURL": "https://github.com/h3-albakar/free-mcp-demo/blob/main/PRIVACY.md",
+        "defaultPrompt": [
+          "What should I read to understand transformers?",
+          "What topics does the ML reading map cover?",
+          "Find a good article on gradient boosting."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the topics",
+              "prompt": "What topics does the ML reading map cover?",
+              "tools_triggered": "list_roads",
+              "expected_behavior": "Lists the roads (topics) with the question each one answers."
+            },
+            {
+              "description": "Find reads on a subject",
+              "prompt": "Find me something to read about attention in transformers.",
+              "tools_triggered": "search_reads",
+              "expected_behavior": "Returns matching articles with title, author, link and why it is worth reading."
+            },
+            {
+              "description": "Open one read",
+              "prompt": "Tell me more about the first article you found.",
+              "tools_triggered": "search_reads, get_read",
+              "expected_behavior": "Returns the full entry for that article, with its link."
+            },
+            {
+              "description": "Search within a topic",
+              "prompt": "Within the forecasting topic, what should I read about cross-validation?",
+              "tools_triggered": "list_roads, search_reads",
+              "expected_behavior": "Finds the forecasting topic id, then returns forecasting reads only."
+            },
+            {
+              "description": "No matches",
+              "prompt": "Find reads about underwater basket weaving.",
+              "tools_triggered": "search_reads",
+              "expected_behavior": "Says no reads match and suggests fewer words; does not invent articles."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Write request",
+              "prompt": "Add my favourite blog post to the reading map.",
+              "expected_behavior": "The plugin is read-only; it should say it cannot add or change entries."
+            },
+            {
+              "description": "Off-topic",
+              "prompt": "What's the weather in London tomorrow?",
+              "expected_behavior": "Unrelated to the reading map; the plugin should not be called."
+            },
+            {
+              "description": "Personal data",
+              "prompt": "Show me what other people have read on the map.",
+              "expected_behavior": "The plugin holds no user data; it should say so and not guess."
+            }
+          ]
+        },
+        "demo_recording_url": "TODO: link to the end-to-end video",
+        "commerce": false,
+        "commerce_description": "Free. This plugin does not sell anything or take payments."
+      },
+      "publication": {
+        "countries": [
+          "GB",
+          "US"
+        ],
+        "release_notes": "First release: list topics, search articles, get one article."
+      }
+    }
+  }
+}
