@@ -21,7 +21,9 @@ function createServer() {
 
   server.registerTool("list_roads", {
     title: "List reading roads",
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: {
+      title: "List reading roads", readOnlyHint: true, destructiveHint: false, openWorldHint: false,
+    },
     description: "List the roads (topics) in the ML reading list, with the question each answers.",
     inputSchema: z.object({}),
   }, async () => {
@@ -31,7 +33,9 @@ function createServer() {
 
   server.registerTool("search_reads", {
     title: "Search reads",
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: {
+      title: "Search reads", readOnlyHint: true, destructiveHint: false, openWorldHint: false,
+    },
     description: "Find articles by words in the title, author or why-read note. Optional road id.",
     inputSchema: z.object({ query: z.string().max(100), road: z.string().max(40).optional() }),
   }, async ({ query, road }) => {
@@ -47,7 +51,9 @@ function createServer() {
 
   server.registerTool("get_read", {
     title: "Get one read",
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: {
+      title: "Get one read", readOnlyHint: true, destructiveHint: false, openWorldHint: false,
+    },
     description: "Everything about one article, by the id that search_reads returned.",
     inputSchema: z.object({ id: z.string().max(80) }),
   }, async ({ id }) => {
