@@ -6,18 +6,15 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
 
-import { loadData, type Read } from "./data";
-
-function asText(value: unknown) {
-  return { content: [{ type: "text" as const, text: JSON.stringify(value, null, 1) }] };
-}
-
-function shortRead(read: Read) {
-  return { id: read.id, title: read.title, author: read.author, url: read.url, why: read.why };
-}
+import { loadData } from "./data.ts";
+import { asText, noMatch, readDetail, shortRead, unknownRoad } from "./results.ts";
+import { searchReads } from "./search.ts";
 
 function createServer() {
-  const server = new McpServer({ name: "reading-list", version: "1.0.0" });
+  const server = new McpServer({ name: "ml-reading-map", version: "1.0.0" }, {
+    instructions: "Call list_roads to see the subjects. Call search_reads to find reads on a "
+      + "topic, ordered basics first. Call get_read for one read by id.",
+  });
 
   server.registerTool("list_roads", {
     title: "List reading roads",
@@ -37,16 +34,16 @@ function createServer() {
       title: "Search reads", readOnlyHint: true, destructiveHint: false, openWorldHint: false,
     },
     description: "Find articles by words in the title, author or why-read note. Optional road id.",
-    inputSchema: z.object({ query: z.string().max(100), road: z.string().max(40).optional() }),
+    inputSchema: z.object({
+      query: z.string().min(1).max(100), road: z.string().max(40).optional(),
+    }),
   }, async ({ query, road }) => {
     const data = await loadData();
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = data.items.filter((read) => {
-      const text = `${read.title} ${read.author} ${read.why}`.toLowerCase();
-      return (!road || read.road === road) && words.every((word) => text.includes(word));
-    });
-    if (hits.length === 0) return asText({ error: `no reads match "${query}"; try fewer words` });
-    return asText(hits.slice(0, 10).map(shortRead));
+    if (road && !data.roads.some((r) => r.id === road)) return unknownRoad(data, road);
+    const hits = searchReads(data, query, road);
+    if (hits.length === 0) return noMatch(data, query);
+    const shown = hits.slice(0, 10).map(shortRead);
+    return asText(hits.length > 10 ? { total: hits.length, shown: 10, reads: shown } : shown);
   });
 
   server.registerTool("get_read", {
@@ -59,7 +56,8 @@ function createServer() {
   }, async ({ id }) => {
     const data = await loadData();
     const read = data.items.find((item) => item.id === id);
-    return asText(read ?? { error: "no read with that id; use an id from search_reads" });
+    if (!read) return asText({ error: "no read with that id; use an id from search_reads" }, true);
+    return asText(readDetail(data, read));
   });
 
   return server;

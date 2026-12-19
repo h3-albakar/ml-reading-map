@@ -17,7 +17,7 @@ The data here is a public ML reading list
 | Tool | What it does |
 | --- | --- |
 | `list_roads` | The topics in the list, with the question each one answers |
-| `search_reads(query, road?)` | Articles whose title, author or note contain all the words |
+| `search_reads(query, road?)` | Articles matching the words (whole words, road names and ideas too), basics first |
 | `get_read(id)` | Everything about one article |
 
 ## Run it on your machine
@@ -40,7 +40,7 @@ Your MCP URL is that address plus `/mcp`.
 
 - **Claude (web and desktop):** Settings → Connectors → Add custom connector → paste the URL.
   Works on every plan; the Free plan allows one custom connector.
-- **Claude Code:** `claude mcp add --transport http reading-list https://<your-url>/mcp`
+- **Claude Code:** `claude mcp add --transport http ml-reading-map https://<your-url>/mcp`
 - **ChatGPT:** custom MCP servers are added in developer mode, on the paid plans that allow it
   (check OpenAI's help page "Connecting custom MCP servers in ChatGPT" for your plan).
 
